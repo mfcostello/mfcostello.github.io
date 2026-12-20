@@ -80,9 +80,8 @@
   /* Gallery */
   .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,44px) clamp(20px,3vw,36px);padding:clamp(28px,4vw,44px) 0 clamp(56px,7vw,88px)}
   .proj[hidden]{display:none!important}
-  .thumb{background:var(--c);padding:clamp(14px,2.2vw,26px);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .thumb img,.thumb svg{width:100%;height:100%;object-fit:cover;object-position:top left;background:#fff}
-  .thumb.fit img{object-fit:contain;background:transparent}
+  .thumb{background:var(--c);padding:10px;aspect-ratio:16/10;overflow:hidden}
+  .thumb img,.thumb svg{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
   .proj h2{font-size:1.32rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-top:1rem}
   .proj .kind{color:var(--muted);font-size:.93rem;margin-top:.25rem}
   .proj p.one{color:var(--body);margin-top:.5rem}
@@ -262,7 +261,7 @@
 
       <!-- FALA -->
       <article class="proj" data-tags="nlp rag web" style="--c:#1D5E84">
-        <div class="thumb"><img src="assets/fala-conversation.jpg" alt="FALA! conversation screen: the learner wrote 'muy' and 'café da manhã', and correction cards show 'muito' and 'pequeno-almoço'" width="1280" height="820" loading="lazy"></div>
+        <div class="thumb"><img src="assets/thumb-fala.jpg" alt="FALA! conversation: the learner wrote 'muy' and 'café da manhã', and correction cards show 'muito' and 'pequeno-almoço'" width="1280" height="799" loading="lazy"></div>
         <div>
           <h2>FALA!, a speaking tutor for European Portuguese</h2>
           <p class="kind">Personal project, in progress</p>
@@ -292,7 +291,7 @@
 
       <!-- OrientAI -->
       <article class="proj" data-tags="ml" style="--c:#171c33">
-        <div class="thumb fit"><img src="assets/orientai-pipeline.jpg" alt="OrientAI pipeline: a Random Forest predicts the field of study, a linear regression predicts satisfaction, and for technology a second Random Forest predicts the degree" width="1430" height="490" loading="lazy"></div>
+        <div class="thumb"><img src="assets/thumb-orientai.jpg" alt="OrientAI pipeline: a Random Forest predicts the field of study, a linear regression predicts satisfaction, and for technology a second Random Forest predicts the degree" width="1280" height="764" loading="lazy"></div>
         <div>
           <h2>OrientAI, choosing what to study from a questionnaire</h2>
           <p class="kind">Team of 7, Erasmus+ at Łódź University of Technology, 2026</p>
@@ -315,13 +314,14 @@
             </ul>
             <h3>Results</h3>
             <div class="nums"><span><b>0.889</b> F1, degree model</span><span><b>0.982</b> AUC</span><span><b>108</b> students surveyed</span></div>
+            <figure><img src="assets/orientai-pipeline.jpg" alt="The full chained pipeline: field of study, then satisfaction, then the specific degree for technology" width="1430" height="490" loading="lazy"><figcaption>The full chain of three models, from the team's final presentation.</figcaption></figure>
           </div>
         </div>
       </article>
 
       <!-- MenULE -->
       <article class="proj" data-tags="web" style="--c:#7b4fc4">
-        <div class="thumb"><img src="assets/menule-student.jpg" alt="MenULE student dashboard with balance, price per menu, daily menu, bookings, wallet and incident reports" width="1400" height="779" loading="lazy"></div>
+        <div class="thumb"><img src="assets/thumb-menule.jpg" alt="MenULE student dashboard with balance, daily menu and the navigation for bookings, wallet and incident reports" width="1280" height="800" loading="lazy"></div>
         <div>
           <h2>MenULE, booking and payments for the university canteen</h2>
           <p class="kind">Course project, then extended on my own</p>
