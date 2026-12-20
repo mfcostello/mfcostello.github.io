@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mario Fernández Costello, Data Engineering and AI</title>
-<meta name="description" content="Final-year Data Engineering and AI student at the University of León. RAG systems, NLP, speech and full-stack data apps. Native English and Spanish speaker.">
+<meta name="description" content="Projects by Mario Fernández Costello, final-year Data Engineering and AI student at the University of León: RAG, NLP, speech, machine learning and full-stack apps.">
 <meta name="author" content="Mario Fernández Costello">
-<meta name="theme-color" content="#f2f4f7">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mario Fernández Costello, Data Engineering and AI">
-<meta property="og:description" content="RAG systems, NLP, speech and full-stack data apps. Final-year student at the University of León.">
+<meta property="og:description" content="RAG, NLP, speech, machine learning and full-stack apps. Final-year student at the University of León.">
 <meta property="og:url" content="https://mfcostello.github.io/">
 <meta property="og:image" content="https://mfcostello.github.io/assets/fala-conversation.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312203a'/%3E%3Ccircle cx='20' cy='40' r='5' fill='%23f2c230'/%3E%3Ccircle cx='32' cy='30' r='5' fill='%23f2c230'/%3E%3Ccircle cx='44' cy='22' r='5' fill='%23f2c230'/%3E%3Cpath d='M10 48 54 14' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='32' height='32' fill='%231D5E84'/%3E%3Crect x='32' width='32' height='32' fill='%238250c4'/%3E%3Crect y='32' width='32' height='32' fill='%230f6e56'/%3E%3Crect x='32' y='32' width='32' height='32' fill='%23171c33'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mario Fernández Costello",
  "jobTitle":"Data Engineering and AI student","email":"mailto:mariofcostello@gmail.com",
@@ -32,401 +32,413 @@
 </script>
 <style>
   :root{
-    --paper:#f2f4f7; --sheet:#ffffff; --ink:#12203a; --body:#2f3b52; --muted:#5d687c;
-    --rule:#cfd6e0; --rule-strong:#12203a; --cobalt:#1d4ed8; --mark:#f2c230;
-    --font:"Archivo", "Helvetica Neue", Arial, sans-serif;
-    --wrap:1180px; --gut:clamp(20px,4vw,48px);
+    --page:#ffffff; --ink:#1d1d1f; --body:#3c3c41; --muted:#6b6b72; --line:#e3e3e6; --line-strong:#1d1d1f;
+    --link:#1a56c7; --chip:#f3f3f5;
+    --font:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --wrap:1160px; --gut:clamp(20px,4vw,44px);
   }
   [data-theme=dark]{
-    --paper:#111b2e; --sheet:#16233a; --ink:#e9eef6; --body:#c5cfdd; --muted:#8e9ab0;
-    --rule:#2b3a55; --rule-strong:#e9eef6; --cobalt:#8eacff; --mark:#f2c230;
+    --page:#17181b; --ink:#f1f1f3; --body:#c9c9cf; --muted:#9a9aa3; --line:#2e2f34; --line-strong:#f1f1f3;
+    --link:#8fb3ff; --chip:#222328;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;font-variation-settings:"wdth" 100;font-feature-settings:"tnum" 1}
-  a{color:var(--cobalt);text-decoration-thickness:1px;text-underline-offset:3px}
+  body{background:var(--page);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6}
+  a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
   a:hover{text-decoration-thickness:2px}
-  img{display:block;max-width:100%}
-  :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
-  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.5rem 1rem;z-index:99}
+  img{display:block;max-width:100%;height:auto}
+  :focus-visible{outline:2px solid var(--link);outline-offset:3px}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--page);padding:.5rem 1rem;z-index:99}
   .skip:focus{left:1rem;top:1rem}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 
-  /* Top bar */
-  .bar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
-  .bar .wrap{display:flex;align-items:center;gap:2rem;height:58px}
-  .mono-name{font-weight:800;font-variation-settings:"wdth" 70;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
-  .bar nav{display:flex;gap:1.5rem;margin-left:auto}
-  .bar nav a{color:var(--body);text-decoration:none;font-size:.95rem}
-  .bar nav a:hover,.bar nav a.on{color:var(--ink);text-decoration:underline}
-  .theme{background:none;border:1px solid var(--rule);color:var(--ink);font:inherit;font-size:.85rem;padding:.3rem .65rem;cursor:pointer}
-  .theme:hover{border-color:var(--ink)}
+  /* Header */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:22px 0;border-bottom:1px solid var(--line)}
+  .top .me{font-weight:700;color:var(--ink);text-decoration:none}
+  .top nav{display:flex;gap:1.3rem;align-items:center;font-size:.95rem}
+  .top nav a{color:var(--body);text-decoration:none}
+  .top nav a:hover{color:var(--ink);text-decoration:underline}
+  .mode{background:none;border:1px solid var(--line);padding:.2rem .6rem;font-size:.85rem}
+  .mode:hover{border-color:var(--ink)}
 
-  /* Masthead */
-  .mast{padding:clamp(40px,7vw,88px) 0 0}
-  .mast h1{font-weight:850;font-variation-settings:"wdth" 62;font-size:clamp(3.6rem,13.2vw,11.5rem);line-height:.84;letter-spacing:-.025em;color:var(--ink)}
-  .mast h1 span{display:block}
-  .mast-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,64px);margin-top:clamp(28px,4vw,48px);padding:clamp(24px,3vw,36px) 0 clamp(48px,6vw,80px);border-top:2px solid var(--rule-strong)}
-  .lede{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;color:var(--ink);max-width:36em}
-  .lede + p{margin-top:1rem;color:var(--body);max-width:40em}
-  .links{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:1rem}
-  .facts{margin-top:1.8rem;display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.2rem;font-size:.95rem;border-top:1px solid var(--rule);padding-top:1.1rem;max-width:36em}
-  .facts dt{color:var(--muted)}
-  .facts dd{color:var(--ink)}
+  .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding:clamp(40px,6vw,72px) 0 clamp(32px,4vw,48px)}
+  .intro h1{font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+  .intro .who{margin-top:.9rem;color:var(--muted);font-size:1.02rem}
+  .intro p.lead{font-size:1.12rem;line-height:1.55;color:var(--body)}
+  .intro p.lead + p{margin-top:.9rem;color:var(--body)}
+  .intro .links{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
 
-  .plot{background:var(--sheet);border:1px solid var(--rule);align-self:start}
-  .plot canvas{display:block;width:100%;aspect-ratio:4/3}
-  .plot figcaption{font-size:.85rem;color:var(--muted);padding:.6rem .8rem;border-top:1px solid var(--rule)}
+  /* Filters */
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--page);z-index:5}
+  .filters .lbl{color:var(--muted);font-size:.92rem;margin-right:6px}
+  .filters button{background:none;border:1px solid var(--line);padding:.3rem .8rem;font-size:.92rem;color:var(--body)}
+  .filters button:hover{border-color:var(--ink);color:var(--ink)}
+  .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+  .count{margin-left:auto;color:var(--muted);font-size:.9rem}
 
-  /* Sections */
-  section{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--rule)}
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:clamp(28px,4vw,48px)}
-  h2{font-weight:800;font-variation-settings:"wdth" 70;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1;letter-spacing:-.015em}
-  .sec-note{color:var(--muted);font-size:.95rem;max-width:28em;text-align:right}
-  h3{font-weight:700;font-size:1.35rem;line-height:1.25;letter-spacing:-.005em}
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,44px) clamp(20px,3vw,36px);padding:clamp(28px,4vw,44px) 0 clamp(56px,7vw,88px)}
+  .proj[hidden]{display:none!important}
+  .thumb{background:var(--c);padding:clamp(14px,2.2vw,26px);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .thumb img,.thumb svg{width:100%;height:100%;object-fit:cover;object-position:top left;background:#fff}
+  .thumb.fit img{object-fit:contain;background:transparent}
+  .proj h2{font-size:1.32rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-top:1rem}
+  .proj .kind{color:var(--muted);font-size:.93rem;margin-top:.25rem}
+  .proj p.one{color:var(--body);margin-top:.5rem}
+  .proj .tags{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+  .proj .acts{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:.8rem;align-items:center}
+  .open{background:none;border:1px solid var(--ink);padding:.35rem .85rem;font-size:.95rem}
+  .open:hover{background:var(--ink);color:var(--page)}
 
-  /* Projects */
-  .work{display:grid;gap:0}
-  .proj{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,56px);padding:clamp(32px,4vw,48px) 0;border-top:1px solid var(--rule)}
-  .proj:first-child{border-top:none;padding-top:0}
-  .shot{border:1px solid var(--rule);background:var(--sheet);overflow:hidden;align-self:start}
-  .shot img{width:100%;height:auto}
-  .shot svg{display:block;width:100%;height:auto}
-  .shot.dark{background:#0f1424;border-color:#0f1424}
-  .proj .kind{color:var(--muted);font-size:.95rem;margin-bottom:.35rem}
-  .proj p.what{margin-top:.7rem;color:var(--body)}
-  .proj ul{margin:.9rem 0 0 1.1rem;color:var(--body)}
-  .proj li{margin:.3rem 0}
-  .proj li::marker{color:var(--mark)}
-  .stack{margin-top:1rem;font-size:.92rem;color:var(--muted)}
-  .stack b{color:var(--ink);font-weight:600}
-  .proj .links{font-size:.98rem;margin-top:1rem}
-  .status{color:var(--ink);background:color-mix(in srgb,var(--mark) 45%, transparent);padding:0 .2em}
+  /* Open write-up spans the full row */
+  .proj.is-open{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3.4vw,48px);border-top:2px solid var(--line-strong);padding-top:clamp(20px,3vw,32px)}
+  .proj.is-open h2{margin-top:0;font-size:1.7rem}
+  .proj.is-open .thumb{align-self:start;position:sticky;top:84px}
+  .proj{scroll-margin-top:84px}
+  .writeup{display:none}
+  .proj.is-open .writeup{display:block}
+  .writeup h3{font-size:1.02rem;font-weight:700;margin-top:1.3rem}
+  .writeup p,.writeup li{color:var(--body)}
+  .writeup p{margin-top:.35rem}
+  .writeup ul{margin:.35rem 0 0 1.15rem}
+  .writeup li{margin:.25rem 0}
+  .writeup figure{margin-top:1.4rem}
+  .writeup figure img{border:1px solid var(--line)}
+  .writeup figcaption{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+  .nums{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin-top:.5rem}
+  .nums span{color:var(--body)}
+  .nums b{color:var(--ink)}
 
-  /* Experience table */
-  .rows{border-top:2px solid var(--rule-strong)}
-  .row{display:grid;grid-template-columns:200px 1fr;gap:clamp(16px,3vw,48px);padding:1.6rem 0;border-bottom:1px solid var(--rule)}
-  .when{color:var(--muted);font-size:.95rem;padding-top:.2rem}
-  .row .org{color:var(--body);margin-top:.15rem}
-  .row ul{margin:.7rem 0 0 1.1rem;color:var(--body);max-width:46em}
-  .row li{margin:.3rem 0}
-  .row li::marker{color:var(--mark)}
-
-  /* Skills */
-  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(24px,4vw,64px);border-top:2px solid var(--rule-strong)}
-  .skill{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
-  .skill dt{font-weight:700;margin-bottom:.25rem}
-  .skill dd{color:var(--body)}
-
-  /* Contact */
-  .contact .big{display:inline-block;font-weight:800;font-variation-settings:"wdth" 70;font-size:clamp(1.9rem,5.6vw,4.4rem);line-height:1.05;letter-spacing:-.015em;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--mark);word-break:break-word}
-  .contact .big:hover{color:var(--cobalt)}
-  .contact p{margin-top:1.2rem;color:var(--body);max-width:40em}
-  .copy{margin-left:.6rem;background:none;border:1px solid var(--rule);color:var(--ink);font:inherit;font-size:.85rem;padding:.25rem .6rem;cursor:pointer;vertical-align:middle}
+  /* Lower sections */
+  section.block{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) 0}
+  .block h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,4vw,64px)}
+  .entries > div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+  .entries > div:first-child{padding-top:0}
+  .entries .when{color:var(--muted);font-size:.95rem}
+  .entries h3{font-size:1.08rem;font-weight:700}
+  .entries .org{color:var(--body)}
+  .entries p.d{color:var(--body);margin-top:.3rem;font-size:.97rem}
+  .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2.4rem}
+  .skills dt{font-weight:700}
+  .skills dd{color:var(--body)}
+  .mail{font-size:clamp(1.5rem,3.6vw,2.5rem);font-weight:700;letter-spacing:-.015em;color:var(--ink);text-decoration-thickness:2px;word-break:break-word}
+  .copy{margin-left:.6rem;background:none;border:1px solid var(--line);padding:.2rem .6rem;font-size:.85rem;vertical-align:middle}
   .copy:hover{border-color:var(--ink)}
+  .contact p{margin-top:1rem;color:var(--body);max-width:38em}
 
-  footer{border-top:1px solid var(--rule);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.9rem}
-  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   footer a{color:var(--muted)}
 
-  @media (max-width:880px){
-    .bar nav{display:none}
-    .bar .theme{margin-left:auto}
-    .mast-grid,.proj{grid-template-columns:1fr}
-    .row{grid-template-columns:1fr;gap:.3rem}
+  @media (max-width:860px){
+    .top nav a:not(.cv){display:none}
+    .intro,.two{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr}
+    .proj.is-open{grid-template-columns:1fr}
+    .entries > div{grid-template-columns:1fr;gap:.2rem}
     .skills{grid-template-columns:1fr}
-    .sec-head{flex-direction:column;align-items:flex-start}
-    .sec-note{text-align:left}
+    .count{width:100%;margin-left:0}
+    .filters{position:static}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   @media print{
-    .bar,.plot,.shot,.theme,.copy{display:none!important}
-    body{background:#fff;color:#000;font-size:11pt}
-    section{padding:1rem 0}
-    .mast h1{font-size:40pt}
-    .mast-grid,.proj{grid-template-columns:1fr}
+    .top nav,.filters,.thumb,.acts,.copy{display:none!important}
+    .writeup{display:block!important}
+    .gallery,.proj.is-open{grid-template-columns:1fr}
+    body{font-size:11pt}
   }
 </style>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#work">Skip to projects</a>
 
-<header class="bar">
-  <div class="wrap">
-    <a class="mono-name" href="#top">Mario Fernández Costello</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
+<div class="wrap">
+  <header class="top">
+    <a class="me" href="#top">Mario Fernández Costello</a>
+    <nav aria-label="Page">
+      <a href="#work">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-      <a href="assets/Mario_Fernandez_Costello_CV.pdf">CV (PDF)</a>
+      <a class="cv" href="assets/Mario_Fernandez_Costello_CV.pdf">CV (PDF)</a>
+      <button class="mode" id="mode" type="button">Dark</button>
     </nav>
-    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
-  </div>
-</header>
+  </header>
 
-<main id="main">
-  <div class="mast">
-    <div class="wrap">
-      <h1><span>Mario</span><span>Fernández</span><span>Costello</span></h1>
-
-      <div class="mast-grid">
-        <div>
-          <p class="lede">I'm in my final year of Data Engineering and Artificial Intelligence at the University of León. I build LLM and RAG systems, NLP and speech pipelines, and the apps around them: data, backend, interface and evaluation.</p>
-          <p>This autumn I was the main contributor to an AI document assistant during my R&amp;D internship at HPE Customer Delivery Services in León. Before that I did research on post-quantum cryptography, and I spent an Erasmus+ year in Łódź, Poland. I'm looking for internships and graduate roles in data and applied AI, and I'd especially like to work in Porto.</p>
-          <div class="links">
-            <a href="#work">See my projects</a>
-            <a href="assets/Mario_Fernandez_Costello_CV.pdf">Download my CV</a>
-            <a href="https://github.com/mfcostello">GitHub</a>
-            <a href="https://www.linkedin.com/in/mariofernandezcostello">LinkedIn</a>
-          </div>
-          <dl class="facts">
-            <dt>Based in</dt><dd>León, Spain</dd>
-            <dt>Graduating</dt><dd>2027, BSc Data Engineering and AI</dd>
-            <dt>Languages</dt><dd>English and Spanish (native), Portuguese (learning)</dd>
-            <dt>Email</dt><dd><a href="mailto:mariofcostello@gmail.com">mariofcostello@gmail.com</a></dd>
-          </dl>
-        </div>
-
-        <figure class="plot">
-          <canvas id="fit" aria-label="A straight line fitted to scattered points by gradient descent, redrawn as it learns"></canvas>
-          <figcaption>A linear model fitted by gradient descent on random data, running in your browser. The thin lines are the errors it is shrinking.</figcaption>
-        </figure>
+  <div class="intro">
+    <div>
+      <h1>Mario Fernández Costello</h1>
+      <p class="who">Data engineering and AI, León, Spain. Graduating in 2027.</p>
+    </div>
+    <div>
+      <p class="lead">I build LLM and retrieval systems, NLP and speech pipelines, and the apps around them. Most recently I was the main contributor to an AI document assistant during my R&amp;D internship at HPE in León.</p>
+      <p>I'm looking for internships and graduate roles in data and applied AI, and I'd especially like to work in Porto. I'm a native speaker of English and Spanish, and I'm learning Portuguese.</p>
+      <div class="links">
+        <a href="assets/Mario_Fernandez_Costello_CV.pdf">Download my CV</a>
+        <a href="mailto:mariofcostello@gmail.com">mariofcostello@gmail.com</a>
+        <a href="https://github.com/mfcostello">GitHub</a>
+        <a href="https://www.linkedin.com/in/mariofernandezcostello">LinkedIn</a>
       </div>
     </div>
   </div>
 
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Selected work</h2>
-        <p class="sec-note">Industry, personal and team projects. Repositories are public unless marked.</p>
-      </div>
+  <main id="work">
+    <div class="filters" role="group" aria-label="Filter projects by skill">
+      <span class="lbl">Show</span>
+      <button type="button" data-f="all" aria-pressed="true">All projects</button>
+      <button type="button" data-f="rag" aria-pressed="false">RAG and LLMs</button>
+      <button type="button" data-f="nlp" aria-pressed="false">NLP and speech</button>
+      <button type="button" data-f="ml" aria-pressed="false">Machine learning</button>
+      <button type="button" data-f="web" aria-pressed="false">Full-stack</button>
+      <span class="count" id="count" aria-live="polite">5 projects</span>
+    </div>
 
-      <div class="work">
+    <div class="gallery" id="gallery">
 
-        <article class="proj">
-          <div class="shot" aria-hidden="true">
-            <svg viewBox="0 0 640 300" font-family="Archivo, Arial, sans-serif" font-size="13">
-              <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--ink)"/></marker></defs>
-              <g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.3">
-                <rect x="24" y="124" width="96" height="44"/>
-                <rect x="166" y="70" width="152" height="160" stroke-dasharray="4 4" fill="none"/>
-                <rect x="182" y="94" width="120" height="40"/>
-                <rect x="182" y="166" width="120" height="40"/>
-                <rect x="380" y="44" width="122" height="46"/>
-                <rect x="380" y="128" width="122" height="44"/>
-                <rect x="380" y="210" width="122" height="44"/>
-                <rect x="540" y="128" width="80" height="44" stroke="var(--cobalt)"/>
-              </g>
-              <g fill="var(--ink)" text-anchor="middle">
-                <text x="72" y="151">Browser</text>
-                <text x="242" y="88" fill="var(--muted)" font-size="11">web container</text>
-                <text x="242" y="119">React + TS</text>
-                <text x="242" y="191">FastAPI</text>
-                <text x="441" y="66">PostgreSQL</text>
-                <text x="441" y="81" font-size="11" fill="var(--muted)">with pgvector</text>
-                <text x="441" y="155">Indexer</text>
-                <text x="441" y="237">Docling</text>
-                <text x="580" y="155" fill="var(--cobalt)">Ollama</text>
-                <text x="580" y="118" font-size="11" fill="var(--muted)">bge-m3, Gemma</text>
-              </g>
-              <g stroke="var(--ink)" stroke-width="1.3" fill="none" marker-end="url(#ar)">
-                <path d="M120 146h44"/><path d="M242 134v30"/>
-                <path d="M302 180 C342 180 350 70 378 67"/>
-                <path d="M441 128V92"/><path d="M441 172v36"/>
-                <path d="M502 150h36" stroke="var(--cobalt)" stroke-dasharray="4 3"/>
-                <path d="M242 206 C242 296 575 296 580 174" stroke="var(--cobalt)" stroke-dasharray="4 3"/>
-              </g>
-            </svg>
+      <!-- HPE -->
+      <article class="proj" data-tags="rag web" style="--c:#0f6e56">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 640 400" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="15">
+            <rect width="640" height="400" fill="#ffffff"/>
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1d1d1f"/></marker></defs>
+            <g fill="#ffffff" stroke="#1d1d1f" stroke-width="1.4">
+              <rect x="26" y="176" width="100" height="48"/>
+              <rect x="170" y="110" width="160" height="180" stroke-dasharray="5 5"/>
+              <rect x="188" y="138" width="124" height="44"/>
+              <rect x="188" y="222" width="124" height="44"/>
+              <rect x="388" y="70" width="130" height="52"/>
+              <rect x="388" y="176" width="130" height="48"/>
+              <rect x="388" y="276" width="130" height="48"/>
+            </g>
+            <rect x="548" y="176" width="78" height="48" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.4"/>
+            <g fill="#1d1d1f" text-anchor="middle">
+              <text x="76" y="205">Browser</text>
+              <text x="250" y="130" font-size="12" fill="#6b6b72">web container</text>
+              <text x="250" y="165">React + TS</text>
+              <text x="250" y="249">FastAPI</text>
+              <text x="453" y="95">PostgreSQL</text>
+              <text x="453" y="112" font-size="12" fill="#6b6b72">with pgvector</text>
+              <text x="453" y="205">Indexer</text>
+              <text x="453" y="305">Docling</text>
+              <text x="587" y="205" fill="#085041">Ollama</text>
+              <text x="587" y="164" font-size="12" fill="#6b6b72">bge-m3, Gemma</text>
+            </g>
+            <g stroke="#1d1d1f" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+              <path d="M126 200h42"/><path d="M250 182v38"/>
+              <path d="M312 244 C350 244 360 98 386 96"/>
+              <path d="M453 176v-52"/><path d="M453 224v50"/>
+              <path d="M518 200h28" stroke="#0f6e56" stroke-dasharray="5 4"/>
+              <path d="M250 266 C250 380 580 380 587 226" stroke="#0f6e56" stroke-dasharray="5 4"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h2>AI document manager with cited search</h2>
+          <p class="kind">R&amp;D internship at HPE Customer Delivery Services, León, 2026</p>
+          <p class="one">Search a company's project documents by meaning or keyword and get a summary that cites its sources. Top contributor, 44 of about 110 commits.</p>
+          <p class="tags">Python, FastAPI, React, PostgreSQL with pgvector, Ollama, Docling</p>
+          <div class="acts">
+            <button class="open" type="button" aria-expanded="false">Read the write-up</button>
+            <a href="https://github.com/rubenrodriguezcds/practicas-unileon-2026">Repository</a>
           </div>
-          <div>
-            <p class="kind">R&amp;D internship, HPE Customer Delivery Services, 2026</p>
-            <h3>AI document manager with search over project files</h3>
-            <p class="what">Uploaded documents are parsed, split and embedded in the background. Users search them by meaning or by keyword and get a summary that cites the passages it used. I was the top contributor: 44 of about 110 commits, in a team of two.</p>
+          <div class="writeup">
+            <h3>The problem</h3>
+            <p>Project documentation at CDS lives in Word files, PDFs and Visio diagrams spread across projects. Finding what a project says about a topic, or checking that its documents contain what they should, meant reading them by hand.</p>
+            <h3>What I built</h3>
             <ul>
-              <li>The indexer: Docling parsing (Visio diagrams included), chunking, bge-m3 embeddings in pgvector.</li>
-              <li>Hybrid search and the search page, with summaries written by Gemma through Ollama.</li>
-              <li>Per-project content checks: text patterns, minimum counts or questions to the model, with reusable templates.</li>
-              <li>Users, roles and permissions from the database to the React interface, tested with pytest and Selenium.</li>
+              <li>The background indexer: Docling parses each upload (Visio diagrams included), splits it into chunks and stores bge-m3 embeddings in pgvector, with retries when a step fails.</li>
+              <li>Hybrid search that combines semantic and keyword matches, and a search page where Gemma writes a summary that cites the passages it used.</li>
+              <li>Content checks per project: text patterns, minimum counts or questions to the model, with templates reused across projects of the same type.</li>
+              <li>Users, roles and permissions from the database to the React interface.</li>
             </ul>
-            <p class="stack"><b>Stack</b> Python, FastAPI, React 19, TypeScript, PostgreSQL with pgvector, Ollama, Docling, Docker Compose</p>
-            <div class="links"><a href="https://github.com/rubenrodriguezcds/practicas-unileon-2026">Repository</a></div>
+            <h3>How it was built</h3>
+            <p>A team of two working through issues, branches and pull requests, with pytest for the API and Selenium for end-to-end tests. Four services in Docker Compose, with Ollama on the university's server.</p>
+            <div class="nums"><span><b>44</b> of ~110 commits</span><span><b>4</b> Docker services</span><span><b>2</b> search modes</span></div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="proj">
-          <div class="shot"><img src="assets/fala-conversation.jpg" alt="FALA! conversation screen: the learner wrote 'muy' and 'café da manhã', and correction cards show 'muito' and 'pequeno-almoço' with a Spanish explanation underneath" loading="lazy" width="1280" height="820"></div>
-          <div>
-            <p class="kind">Personal project, <span class="status">in progress</span></p>
-            <h3>FALA!, a speaking tutor for the Portuguese of Portugal</h3>
-            <p class="what">I'm learning Portuguese to talk with my girlfriend's family in Porto, so I built the tutor I wanted. You speak, it answers in character, corrects you the way a Portuguese speaker would, and turns your mistakes into spoken drills.</p>
+      <!-- FALA -->
+      <article class="proj" data-tags="nlp rag web" style="--c:#1D5E84">
+        <div class="thumb"><img src="assets/fala-conversation.jpg" alt="FALA! conversation screen: the learner wrote 'muy' and 'café da manhã', and correction cards show 'muito' and 'pequeno-almoço'" width="1280" height="820" loading="lazy"></div>
+        <div>
+          <h2>FALA!, a speaking tutor for European Portuguese</h2>
+          <p class="kind">Personal project, in progress</p>
+          <p class="one">You speak, it answers in character and corrects you the way someone from Portugal would, then turns your mistakes into spoken drills.</p>
+          <p class="tags">Python, faster-whisper, Claude, text-to-speech, SQLite, JavaScript</p>
+          <div class="acts">
+            <button class="open" type="button" aria-expanded="false">Read the write-up</button>
+            <a href="https://github.com/mfcostello/fala">Repository</a>
+          </div>
+          <div class="writeup">
+            <h3>The problem</h3>
+            <p>I'm learning Portuguese to talk with my girlfriend's family in Porto. Most apps teach Brazilian Portuguese, and as a Spanish speaker my mistakes are specific: Spanish words, Spanish grammar and false friends.</p>
+            <h3>What I built</h3>
             <ul>
-              <li>Speech-to-text runs locally with faster-whisper; replies use voices checked to be European Portuguese.</li>
-              <li>Claude is the tutor behind a swappable interface, with strict structured output: the reply plus its corrections.</li>
-              <li>Rule-based checkers catch Brazilian forms and Spanish slips. A reply that slips is regenerated.</li>
-              <li>Mistakes go to SQLite and come back as drills scheduled with SM-2, the algorithm Anki uses.</li>
-              <li>Written spec-first: every rule in the playbook maps to the file that implements it and the test that proves it.</li>
+              <li>Speech-to-text that runs on the laptop with faster-whisper, and replies spoken by voices checked to be European Portuguese.</li>
+              <li>Claude as the tutor behind a swappable interface, returning strict structured output: the reply plus a list of corrections.</li>
+              <li>Rule-based checkers for Brazilian forms and Spanish interference. When the tutor's own reply slips, it is regenerated with feedback.</li>
+              <li>A mistake log in SQLite that schedules spoken drills with SM-2, the algorithm Anki uses.</li>
+              <li>A local web app with hold-to-talk, and a phone mode over https with one-time pairing codes.</li>
             </ul>
-            <p class="stack"><b>Stack</b> Python, faster-whisper, Claude, edge-tts and Piper, SQLite, JavaScript</p>
-            <div class="links"><a href="https://github.com/mfcostello/fala">Repository</a></div>
+            <h3>How it was built</h3>
+            <p>Spec-first: a playbook of rules, where every rule names the file that implements it and the automated test that proves it.</p>
+            <figure><img src="assets/fala-progress.jpg" alt="FALA! progress page with minutes per day, mistakes by type and goals" width="1280" height="820" loading="lazy"><figcaption>The progress page: minutes per day, mistakes by type and how many are mastered. Demo data.</figcaption></figure>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="proj">
-          <div class="shot"><img src="assets/menule-collage.jpg" alt="MenULE screens: the student dashboard, the admin panel, and bookings with QR tickets" loading="lazy" width="1600" height="700"></div>
-          <div>
-            <p class="kind">Course project, then extended on my own</p>
-            <h3>MenULE, booking and payments for the university canteen</h3>
-            <p class="what">Started as a Software Engineering assignment. I rebuilt it as a web app with five roles: students, staff, visitors, canteen workers and admins, each with its own dashboard.</p>
+      <!-- OrientAI -->
+      <article class="proj" data-tags="ml" style="--c:#171c33">
+        <div class="thumb fit"><img src="assets/orientai-pipeline.jpg" alt="OrientAI pipeline: a Random Forest predicts the field of study, a linear regression predicts satisfaction, and for technology a second Random Forest predicts the degree" width="1430" height="490" loading="lazy"></div>
+        <div>
+          <h2>OrientAI, choosing what to study from a questionnaire</h2>
+          <p class="kind">Team of 7, Erasmus+ at Łódź University of Technology, 2026</p>
+          <p class="one">Recommends a field of study and estimates how satisfied a student would be, using three chained models. Validated with 108 students.</p>
+          <p class="tags">Python, scikit-learn, Orange, Streamlit</p>
+          <div class="acts">
+            <button class="open" type="button" aria-expanded="false">Read the write-up</button>
+            <a href="https://orientai-deployment.streamlit.app/">Live demo</a>
+            <a href="https://github.com/Davicete7/OrientAI">Repository</a>
+          </div>
+          <div class="writeup">
+            <h3>The problem</h3>
+            <p>Students often choose a degree from outdated tests or peer pressure. The team wanted a recommendation based on interests and personality, with an estimate of how satisfied the student would be.</p>
+            <h3>What I did</h3>
             <ul>
-              <li>Daily menus, bookings confirmed with a QR ticket, a balance wallet and incident reports.</li>
-              <li>Reactive web app in pure Python with Reflex; SQLAlchemy 2.0 on MySQL; bcrypt and Pydantic.</li>
-              <li>35 automated tests, with lint, tests and a build check on every push.</li>
+              <li>I was in the four-person ML team: data preparation and feature selection in Orange.</li>
+              <li>Compared six classifiers for the field of study and the degree, and several regressors for satisfaction.</li>
+              <li>Balanced the classes with SMOTE and Gaussian-noise augmentation.</li>
+              <li>We picked linear regression for satisfaction because a neural network overfitted the small dataset.</li>
             </ul>
-            <p class="stack"><b>Stack</b> Python, Reflex, SQLAlchemy, MySQL, pytest, GitHub Actions</p>
-            <div class="links"><a href="https://github.com/mfcostello/menule">Repository</a></div>
+            <h3>Results</h3>
+            <div class="nums"><span><b>0.889</b> F1, degree model</span><span><b>0.982</b> AUC</span><span><b>108</b> students surveyed</span></div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="proj">
-          <div class="shot dark"><img src="assets/orientai-pipeline.jpg" alt="OrientAI pipeline: a Random Forest predicts the field of study, a linear regression predicts satisfaction, and for technology a second Random Forest predicts the degree" loading="lazy" width="1430" height="490"></div>
-          <div>
-            <p class="kind">Team of 7, Erasmus+ in Łódź, 2026</p>
-            <h3>OrientAI, choosing what to study from a questionnaire</h3>
-            <p class="what">A web app that recommends a field of study and estimates how satisfied the student would be, using a chain of three models. Validated with a survey of 108 students. The degree model, a Random Forest, reached an F1 of 0.889 and an AUC of 0.982.</p>
+      <!-- MenULE -->
+      <article class="proj" data-tags="web" style="--c:#7b4fc4">
+        <div class="thumb"><img src="assets/menule-student.jpg" alt="MenULE student dashboard with balance, price per menu, daily menu, bookings, wallet and incident reports" width="1400" height="779" loading="lazy"></div>
+        <div>
+          <h2>MenULE, booking and payments for the university canteen</h2>
+          <p class="kind">Course project, then extended on my own</p>
+          <p class="one">Five user roles, daily menus, bookings confirmed with a QR ticket, a balance wallet and incident reports.</p>
+          <p class="tags">Python, Reflex, SQLAlchemy, MySQL, pytest, GitHub Actions</p>
+          <div class="acts">
+            <button class="open" type="button" aria-expanded="false">Read the write-up</button>
+            <a href="https://github.com/mfcostello/menule">Repository</a>
+          </div>
+          <div class="writeup">
+            <h3>The problem</h3>
+            <p>It started as a Software Engineering assignment: a desktop app for the University of León canteen. I wanted to see it work as a real web app, so I rebuilt it after the course.</p>
+            <h3>What I built</h3>
             <ul>
-              <li>I was in the four-person ML team: data preparation, feature selection in Orange, and comparing six classifiers and several regressors.</li>
-              <li>We chose linear regression for satisfaction because it was more stable than a neural network on a small dataset.</li>
-              <li>Class balance with SMOTE and Gaussian-noise augmentation.</li>
+              <li>A reactive web app in pure Python with Reflex, with state handled over WebSockets.</li>
+              <li>Roles detected from the email domain (students, staff, visitors, canteen workers and admins), each with its own dashboard.</li>
+              <li>SQLAlchemy 2.0 models on MySQL, bcrypt for passwords and Pydantic for validation.</li>
+              <li>A test suite and a GitHub Actions pipeline that runs ruff, pytest and a build on every push.</li>
             </ul>
-            <p class="stack"><b>Stack</b> Python, scikit-learn, Orange, Streamlit</p>
-            <div class="links"><a href="https://orientai-deployment.streamlit.app/">Live demo</a> <a href="https://github.com/Davicete7/OrientAI">Repository</a></div>
+            <div class="nums"><span><b>5</b> user roles</span><span><b>35</b> automated tests</span></div>
+            <figure><img src="assets/menule-qr.jpg" alt="MenULE bookings page with QR tickets for each booking and a confirmation notice" width="1400" height="779" loading="lazy"><figcaption>Bookings with a QR ticket each, and the confirmation notice.</figcaption></figure>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <article class="proj">
-          <div class="shot" aria-hidden="true">
-            <svg viewBox="0 0 640 300" font-family="Archivo, Arial, sans-serif" font-size="12">
-              <g>
-                <g fill="var(--paper)" stroke="var(--rule)"><rect x="24" y="40" width="176" height="44"/><rect x="24" y="92" width="176" height="44"/><rect x="24" y="144" width="176" height="44"/><rect x="24" y="196" width="176" height="44"/></g>
-                <g font-size="10" fill="var(--muted)"><text x="36" y="56">YouTube</text><text x="36" y="108">Twitch chat</text><text x="36" y="160">YouTube</text><text x="36" y="212">Twitch chat</text></g>
-                <g fill="var(--ink)"><text x="36" y="74">the new <tspan fill="var(--cobalt)" font-weight="700">Hollow Peak</tspan> patch…</text><text x="36" y="126">60€ for this? <tspan fill="var(--cobalt)" font-weight="700">Nimbus Games</tspan></text><text x="36" y="178">fps drops on every map</text><text x="36" y="230">best boss fight this year</text></g>
+      <!-- NLP -->
+      <article class="proj" data-tags="nlp rag" style="--c:#3b3f8f">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 640 400" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="13">
+            <rect width="640" height="400" fill="#ffffff"/>
+            <g fill="#f6f6f8" stroke="#d9d9de"><rect x="24" y="60" width="186" height="52"/><rect x="24" y="122" width="186" height="52"/><rect x="24" y="184" width="186" height="52"/><rect x="24" y="246" width="186" height="52"/></g>
+            <g font-size="11" fill="#6b6b72"><text x="36" y="78">YouTube</text><text x="36" y="140">Twitch chat</text><text x="36" y="202">YouTube</text><text x="36" y="264">Twitch chat</text></g>
+            <g fill="#1d1d1f"><text x="36" y="99">the new <tspan fill="#3b3f8f" font-weight="700">Hollow Peak</tspan> patch…</text><text x="36" y="161">60€ for this? <tspan fill="#3b3f8f" font-weight="700">Nimbus Games</tspan></text><text x="36" y="223">fps drops on every map</text><text x="36" y="285">best boss fight this year</text></g>
+            <g fill="#3b3f8f"><circle cx="276" cy="108" r="5"/><circle cx="298" cy="94" r="5"/><circle cx="310" cy="120" r="5"/><circle cx="286" cy="130" r="5"/></g>
+            <g fill="#c4c6ee" stroke="#3b3f8f"><circle cx="382" cy="176" r="5"/><circle cx="402" cy="166" r="5"/><circle cx="394" cy="194" r="5"/></g>
+            <g fill="#1d1d1f"><circle cx="290" cy="254" r="5"/><circle cx="312" cy="246" r="5"/><circle cx="302" cy="272" r="5"/><circle cx="322" cy="262" r="5"/></g>
+            <g font-size="12" fill="#1d1d1f"><text x="262" y="78">performance</text><text x="372" y="150">price</text><text x="268" y="302">bosses and story</text></g>
+            <g>
+              <rect x="450" y="56" width="168" height="250" fill="#ffffff" stroke="#1d1d1f"/>
+              <text x="464" y="82" font-weight="700" fill="#1d1d1f">Hollow Peak, this week</text>
+              <g font-size="12" fill="#3c3c41">
+                <text x="464" y="112" font-weight="700" fill="#1d1d1f">Performance</text><text x="464" y="130">Frame drops after the</text><text x="464" y="146">latest patch [1][3]</text>
+                <text x="464" y="180" font-weight="700" fill="#1d1d1f">Price</text><text x="464" y="198">Many find it too</text><text x="464" y="214">expensive at launch [2]</text>
+                <text x="464" y="248" font-weight="700" fill="#1d1d1f">Bosses and story</text><text x="464" y="266">Boss fights widely</text><text x="464" y="282">praised [4]</text>
               </g>
-              <g stroke="var(--ink)" stroke-width="1" opacity=".35"><path d="M244 252H420"/><path d="M244 252V40"/></g>
-              <g fill="var(--mark)" stroke="var(--ink)" stroke-width=".8">
-                <circle cx="276" cy="86" r="4"/><circle cx="296" cy="74" r="4"/><circle cx="306" cy="96" r="4"/><circle cx="286" cy="104" r="4"/><circle cx="268" cy="98" r="4"/>
-              </g>
-              <g fill="var(--cobalt)"><circle cx="372" cy="140" r="4"/><circle cx="390" cy="132" r="4"/><circle cx="384" cy="156" r="4"/><circle cx="398" cy="150" r="4"/></g>
-              <g fill="var(--ink)"><circle cx="286" cy="206" r="4"/><circle cx="304" cy="198" r="4"/><circle cx="296" cy="220" r="4"/><circle cx="314" cy="212" r="4"/></g>
-              <g font-size="11" fill="var(--ink)"><text x="262" y="60">performance</text><text x="362" y="118">price</text><text x="270" y="244">bosses and story</text></g>
-              <path d="M206 146h30M424 146h24" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#ar)"/>
-              <g>
-                <rect x="452" y="40" width="166" height="212" fill="var(--paper)" stroke="var(--ink)"/>
-                <text x="466" y="64" fill="var(--ink)" font-weight="700" font-size="12">Hollow Peak, this week</text>
-                <g font-size="11" fill="var(--body)">
-                  <text x="466" y="92" font-weight="700" fill="var(--ink)">Performance</text>
-                  <text x="466" y="108">Frame drops after the</text><text x="466" y="122">latest patch [1][3]</text>
-                  <text x="466" y="150" font-weight="700" fill="var(--ink)">Price</text>
-                  <text x="466" y="166">Many find it too</text><text x="466" y="180">expensive at launch [2]</text>
-                  <text x="466" y="208" font-weight="700" fill="var(--ink)">Bosses and story</text>
-                  <text x="466" y="224">Boss fights widely</text><text x="466" y="238">praised [4]</text>
-                </g>
-              </g>
-            </svg>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h2>What players say about a game, every three days</h2>
+          <p class="kind">Team project, NLP course, University of León</p>
+          <p class="one">Collects YouTube comments and Twitch chat, groups them by topic, tags games and companies, and writes reports whose sentences cite the original messages.</p>
+          <p class="tags">Python, Transformers, spaCy, Ollama, APScheduler</p>
+          <div class="acts">
+            <button class="open" type="button" aria-expanded="false">Read the write-up</button>
+            <span class="tags" style="margin:0">Private university repository</span>
           </div>
-          <div>
-            <p class="kind">Team project, NLP course, University of León</p>
-            <h3>What players say about a game, summarised every three days</h3>
-            <p class="what">Collects YouTube comments and Twitch chat about video games, groups them by topic, tags the games and companies mentioned, and writes a report where every summary sentence cites the messages it came from.</p>
+          <div class="writeup">
+            <h3>The problem</h3>
+            <p>Thousands of comments about a game appear every day across YouTube and Twitch. A studio or a journalist wants to know what players are saying, without reading all of it and without a summary that invents things.</p>
+            <h3>What we built</h3>
             <ul>
-              <li>Topic classification and named-entity recognition for games and companies.</li>
-              <li>Summaries from a local LLM (Gemma through Ollama) with TextRank as a fallback.</li>
+              <li>Scheduled collection of YouTube comments and Twitch chat.</li>
+              <li>Topic classification (performance, technical problems, price and so on) and named-entity recognition for games and companies.</li>
+              <li>A report every three days, with summaries from a local LLM (Gemma through Ollama) and TextRank as a fallback. Every sentence cites the messages it came from.</li>
               <li>Evaluated with ROUGE and by human review.</li>
             </ul>
-            <p class="stack"><b>Stack</b> Python, Transformers, spaCy, APScheduler</p>
-            <p class="stack">The code is in a private university repository. I'm happy to walk through it in an interview.</p>
+            <p>The code is private on the university's GitLab. I'm happy to walk through it in an interview.</p>
           </div>
-        </article>
+        </div>
+      </article>
 
+    </div>
+  </main>
+
+  <section class="block" id="experience">
+    <div class="two">
+      <h2>Experience and education</h2>
+      <div class="entries">
+        <div><p class="when">Oct to Dec 2026</p><div><h3>R&amp;D Intern</h3><p class="org">HPE Customer Delivery Services (CDS), León</p><p class="d">The AI document manager above: indexing pipeline, hybrid search, users and roles.</p></div></div>
+        <div><p class="when">Mar to Sep 2025</p><div><h3>Undergraduate Research Assistant</h3><p class="org">University of León</p><p class="d">Implemented and evaluated lattice-based post-quantum schemes and blind digital signatures, and researched how to automate the interpretation of cybersecurity regulations.</p></div></div>
+        <div><p class="when">2023 to 2027</p><div><h3>BSc in Data Engineering and Artificial Intelligence</h3><p class="org">University of León</p><p class="d">Bachelor's thesis, in progress: near-duplicate image detection.</p></div></div>
+        <div><p class="when">Sep 2025 to Jun 2026</p><div><h3>Erasmus+ exchange</h3><p class="org">Łódź University of Technology (Politechnika Łódzka), Poland</p></div></div>
       </div>
     </div>
   </section>
 
-  <section id="experience">
-    <div class="wrap">
-      <div class="sec-head"><h2>Experience and education</h2></div>
-      <div class="rows">
-        <div class="row">
-          <p class="when">Oct to Dec 2026</p>
-          <div>
-            <h3>R&amp;D Intern</h3>
-            <p class="org">HPE Customer Delivery Services (CDS), León</p>
-            <ul>
-              <li>Co-built a document manager with an AI assistant (RAG), working through issues and pull requests. Top contributor to the repository.</li>
-              <li>Built the indexing pipeline and hybrid search, and the user and role management (FastAPI, React and TypeScript).</li>
-            </ul>
-          </div>
-        </div>
-        <div class="row">
-          <p class="when">Mar to Sep 2025</p>
-          <div>
-            <h3>Undergraduate Research Assistant</h3>
-            <p class="org">University of León</p>
-            <ul>
-              <li>Implemented and evaluated lattice-based post-quantum schemes and blind digital signatures.</li>
-              <li>Researched how to automate the interpretation of cybersecurity regulations.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="row">
-          <p class="when">2023 to 2027</p>
-          <div>
-            <h3>BSc in Data Engineering and Artificial Intelligence</h3>
-            <p class="org">University of León, Spain</p>
-            <ul><li>Bachelor's thesis, in progress: near-duplicate image detection.</li></ul>
-          </div>
-        </div>
-        <div class="row">
-          <p class="when">Sep 2025 to Jun 2026</p>
-          <div>
-            <h3>Erasmus+ exchange</h3>
-            <p class="org">Łódź University of Technology (Politechnika Łódzka), Poland</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="wrap">
-      <div class="sec-head"><h2>Skills</h2><p class="sec-note">What I've used in the projects above, not a list of everything I've touched once.</p></div>
+  <section class="block" id="skills">
+    <div class="two">
+      <h2>Skills</h2>
       <dl class="skills">
-        <div class="skill"><dt>Programming</dt><dd>Python, SQL, TypeScript, C, Haskell</dd></div>
-        <div class="skill"><dt>LLMs and retrieval</dt><dd>RAG, embeddings, hybrid search, Ollama, Hugging Face Transformers</dd></div>
-        <div class="skill"><dt>Machine learning</dt><dd>scikit-learn, PyTorch, model evaluation, Orange</dd></div>
-        <div class="skill"><dt>NLP and speech</dt><dd>spaCy, NER, topic classification, faster-whisper, text-to-speech</dd></div>
-        <div class="skill"><dt>Backend and data</dt><dd>FastAPI, PostgreSQL with pgvector, MySQL, SQLite, SQLAlchemy, Reflex, Streamlit</dd></div>
-        <div class="skill"><dt>Frontend</dt><dd>React, TypeScript, Vite</dd></div>
-        <div class="skill"><dt>Engineering practice</dt><dd>Docker Compose, Git, GitHub Actions, GitLab, pytest, Selenium</dd></div>
-        <div class="skill"><dt>Security</dt><dd>Post-quantum and lattice-based cryptography</dd></div>
-        <div class="skill"><dt>Languages</dt><dd>English and Spanish (native), Portuguese (learning, beginner)</dd></div>
+        <div><dt>Programming</dt><dd>Python, SQL, TypeScript, C, Haskell</dd></div>
+        <div><dt>LLMs and retrieval</dt><dd>RAG, embeddings, hybrid search, Ollama, Hugging Face Transformers</dd></div>
+        <div><dt>Machine learning</dt><dd>scikit-learn, PyTorch, model evaluation, Orange</dd></div>
+        <div><dt>NLP and speech</dt><dd>spaCy, NER, topic classification, faster-whisper, text-to-speech</dd></div>
+        <div><dt>Backend and data</dt><dd>FastAPI, PostgreSQL with pgvector, MySQL, SQLite, SQLAlchemy, Reflex, Streamlit</dd></div>
+        <div><dt>Frontend</dt><dd>React, TypeScript, Vite</dd></div>
+        <div><dt>Engineering practice</dt><dd>Docker Compose, Git, GitHub Actions, GitLab, pytest, Selenium</dd></div>
+        <div><dt>Languages</dt><dd>English and Spanish (native), Portuguese (beginner, learning)</dd></div>
       </dl>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="sec-head"><h2>Contact</h2></div>
-      <a class="big" href="mailto:mariofcostello@gmail.com">mariofcostello@gmail.com</a><button class="copy" id="copy" type="button">Copy address</button>
-      <p>Write to me about internships or graduate roles in data engineering, machine learning or applied AI. I reply within a day or two. My CV is <a href="assets/Mario_Fernandez_Costello_CV.pdf">here as a PDF</a>, and the code is on <a href="https://github.com/mfcostello">GitHub</a>.</p>
+  <section class="block contact" id="contact">
+    <div class="two">
+      <h2>Contact</h2>
+      <div>
+        <a class="mail" href="mailto:mariofcostello@gmail.com">mariofcostello@gmail.com</a><button class="copy" id="copy" type="button">Copy address</button>
+        <p>Write to me about internships or graduate roles in data engineering, machine learning or applied AI. My CV is <a href="assets/Mario_Fernandez_Costello_CV.pdf">here as a PDF</a>, and my code is on <a href="https://github.com/mfcostello">GitHub</a>.</p>
+      </div>
     </div>
   </section>
-</main>
+</div>
 
 <footer>
   <div class="wrap">
-    <span>Mario Fernández Costello, <span id="yr">2026</span>. Written by hand and hosted on GitHub Pages.</span>
+    <span>Mario Fernández Costello, <span id="yr">2026</span>. Written by hand, hosted on GitHub Pages.</span>
     <a href="#top">Back to top</a>
   </div>
 </footer>
@@ -434,59 +446,49 @@
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  const themeBtn = document.getElementById('theme');
-  const setLabel = () => themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? 'Light' : 'Dark';
-  setLabel();
-  themeBtn.addEventListener('click', () => {
+  const mode = document.getElementById('mode');
+  const label = () => mode.textContent = document.documentElement.dataset.theme === 'dark' ? 'Light' : 'Dark';
+  label();
+  mode.addEventListener('click', () => {
     const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (e) {}
-    setLabel();
+    label();
   });
+
+  /* Write-ups: one open at a time */
+  const projs = [...document.querySelectorAll('.proj')];
+  projs.forEach(p => {
+    const btn = p.querySelector('.open');
+    btn.addEventListener('click', () => {
+      const opening = !p.classList.contains('is-open');
+      projs.forEach(o => { o.classList.remove('is-open'); const b = o.querySelector('.open'); b.setAttribute('aria-expanded', 'false'); b.textContent = 'Read the write-up'; });
+      if (opening) {
+        p.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = 'Close the write-up';
+        p.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    });
+  });
+
+  /* Filters */
+  const fbtns = [...document.querySelectorAll('.filters button')];
+  const count = document.getElementById('count');
+  fbtns.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    fbtns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    projs.forEach(o => { o.classList.remove('is-open'); const ob = o.querySelector('.open'); ob.setAttribute('aria-expanded', 'false'); ob.textContent = 'Read the write-up'; });
+    let n = 0;
+    projs.forEach(p => { const show = f === 'all' || p.dataset.tags.split(' ').includes(f); p.hidden = !show; if (show) n++; });
+    count.textContent = n === 1 ? '1 project' : n + ' projects';
+  }));
 
   document.getElementById('copy').addEventListener('click', async e => {
     try { await navigator.clipboard.writeText('mariofcostello@gmail.com'); e.target.textContent = 'Copied'; }
     catch (err) { e.target.textContent = 'Copy failed, select the address instead'; }
     setTimeout(() => e.target.textContent = 'Copy address', 2000);
   });
-
-  const links = [...document.querySelectorAll('.bar nav a[href^="#"]')];
-  const spy = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-  }), { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('main section').forEach(s => spy.observe(s));
-
-  (() => {
-    const cv = document.getElementById('fit'), ctx = cv.getContext('2d');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-    let W, H, pts, w, b, epoch;
-    const rnd = (a, z) => a + Math.random() * (z - a);
-    function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
-    function reset() { const tw = rnd(.4, 1.1), tb = rnd(-.3, .1); pts = Array.from({ length: 36 }, () => { const x = rnd(-1, 1); return { x, y: tw * x + tb + rnd(-.22, .22) }; }); w = rnd(-1, -.3); b = rnd(.3, .6); epoch = 0; }
-    const sx = x => W * (.08 + .84 * (x + 1) / 2), sy = y => H * (.5 - y * .4);
-    function step() { let gw = 0, gb = 0; for (const p of pts) { const e = w * p.x + b - p.y; gw += e * p.x; gb += e; } const n = pts.length; w -= .12 * 2 * gw / n; b -= .12 * 2 * gb / n; epoch++; }
-    function draw() {
-      const ink = css('--ink'), rule = css('--rule'), cob = css('--cobalt'), mark = css('--mark');
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = rule; ctx.lineWidth = 1; ctx.beginPath();
-      for (let i = 1; i < 6; i++) { ctx.moveTo(0, H * i / 6); ctx.lineTo(W, H * i / 6); ctx.moveTo(W * i / 6, 0); ctx.lineTo(W * i / 6, H); }
-      ctx.stroke();
-      ctx.strokeStyle = cob; ctx.globalAlpha = .5;
-      for (const p of pts) { ctx.beginPath(); ctx.moveTo(sx(p.x), sy(p.y)); ctx.lineTo(sx(p.x), sy(w * p.x + b)); ctx.stroke(); }
-      ctx.globalAlpha = 1; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath();
-      ctx.moveTo(sx(-1.1), sy(w * -1.1 + b)); ctx.lineTo(sx(1.1), sy(w * 1.1 + b)); ctx.stroke();
-      for (const p of pts) { ctx.beginPath(); ctx.arc(sx(p.x), sy(p.y), 4.2, 0, 7); ctx.fillStyle = mark; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.stroke(); }
-    }
-    size(); reset(); addEventListener('resize', () => { size(); draw(); });
-    themeBtn.addEventListener('click', draw);
-    if (reduce) { for (let i = 0; i < 80; i++) step(); draw(); return; }
-    let hold = 0, last = 0;
-    (function loop(t) {
-      if (t - last > 80) { last = t; if (epoch < 60) { step(); draw(); } else if (++hold > 45) { hold = 0; reset(); } }
-      requestAnimationFrame(loop);
-    })(0);
-  })();
 </script>
 </body>
 </html>
